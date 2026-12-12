@@ -19,4 +19,4 @@ Run `python -m unittest discover -s tests`.
 
 ## Scope
 
-Beginner Python, browser speech synthesis, structured mentoring feedback. Code is analyzed as text and not executed by the server in this initial version. Student progress is session-local. See docs/ROADMAP.md for team work and isolated execution plans.
+Beginner Python, browser speech synthesis, structured mentoring feedback. Optional local Docker evaluation runs three deterministic tests per exercise; see [execution setup and limitations](docs/EXECUTION.md). Student progress is session-local. See docs/ROADMAP.md for team work and isolated execution plans.
