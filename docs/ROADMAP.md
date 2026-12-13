@@ -1,19 +1,19 @@
-# Three-week roadmap (four people)
+# Three-week roadmap — IDE mentor (four people)
 
-## Week 1 — Foundation and vertical slice
-Audit the existing prototype and run its tests. Establish curriculum schema, mentor behavior, shared art direction and interaction contracts. Preserve editor/runner and text mode. Prototype one workshop scene and a concept-aware conversation.
+## Week 1
+Replace textarea with a real IDE, implement file/revision state and highlight/example tools; design concepts and evidence; persist conversation and code snapshots. Verify current runner and unit tests.
 
-## Week 2 — Interactive teaching
-Integrate the 3D mentor and workshop with speech, coding and contextual hotspots. Implement Python/OOP/SOLID/pattern curriculum examples and an initial pattern visualization. Build a small system-design request-flow model. Validate visual action messages and keep execution explicit.
+## Week 2
+Implement bounded tool-calling loop, reviewable patches and execution feedback; scoring service with deduplication and concept prerequisites; curated Python/OOP/SOLID/Strategy content; speech/text transcript and diagrams.
 
-## Week 3 — Integration and demonstration
-Connect the visual models and mentor context, preserve state across exploration and accessible modes, add rendering quality controls and fallback. Test desktop/mobile, accessibility, execution safety, educational feedback and performance. Produce a reviewable preview without exposing the local Docker runner. Document implemented versus planned features.
+## Week 3
+Integrate adaptive lesson selection, misconception resolution and transfer tasks; demonstrate system design request-flow diagram; verify undo, permissions, stale revisions, safety, accessibility and end-to-end learning outcomes. Document runtime tests actually executed.
 
-## Ownership
-- Member 1: curriculum and mentoring engine, prompt, concept-aware feedback and validated visual actions.
-- Member 2: Python lab, execution, evidence persistence, test scenarios and engineering concept simulations.
-- Member 3: 3D environment, mentor animation, voice interaction, asset optimization.
-- Member 4: frontend integration, navigation, accessibility, API contracts, CI and performance measurements.
+## Team ownership
+- Person 1: agent orchestration, tool schemas, context builder and curriculum.
+- Person 2: student model, database, scoring and evaluation.
+- Person 3: IDE, actions, diff/undo and diagram panel.
+- Person 4: execution integration, avatar/voice, API, integration and tests.
 
 ## Acceptance
-Demonstrate one integrated learning session from visual concept to code experiment to adaptive feedback. Prioritize a polished workshop and two small visual demonstrations over many unfinished rooms. No mandatory quiz/score UI. Test outcomes and learner explanations are formative evidence, not validated grades. The current code supports only three beginner Python exercises; the 3D world and broader curriculum are proposed. The repository is a local prototype, not a public execution platform.
+A student asks about a concept, sees the mentor highlight live code, accepts or rejects a suggested patch, runs code in isolation, receives feedback and completes a different task. Scoring updates from recorded evidence and shows uncertainty. Voice has a text fallback. No 3D. The current prototype has only three starter exercises; all advanced capabilities are planned.
