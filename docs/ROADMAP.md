@@ -1,21 +1,19 @@
-# Three-week roadmap
+# Three-week roadmap (four people)
 
-Week 1: deliver the tutoring vertical slice, validate structured feedback, prototype speech input and agree on API contracts.
-Week 2: integrate an isolated execution provider (no host execution), exercise tests, and persistent evidence-based student modeling.
-Week 3: integrate avatar improvements, evaluate tutoring quality, test end-to-end, document and demo.
+## Week 1 — Foundation and vertical slice
+Audit the existing prototype and run its tests. Establish curriculum schema, mentor behavior, shared art direction and interaction contracts. Preserve editor/runner and text mode. Prototype one workshop scene and a concept-aware conversation.
+
+## Week 2 — Interactive teaching
+Integrate the 3D mentor and workshop with speech, coding and contextual hotspots. Implement Python/OOP/SOLID/pattern curriculum examples and an initial pattern visualization. Build a small system-design request-flow model. Validate visual action messages and keep execution explicit.
+
+## Week 3 — Integration and demonstration
+Connect the visual models and mentor context, preserve state across exploration and accessible modes, add rendering quality controls and fallback. Test desktop/mobile, accessibility, execution safety, educational feedback and performance. Produce a reviewable preview without exposing the local Docker runner. Document implemented versus planned features.
 
 ## Ownership
-- Member 1: mentor prompt, provider adapters, structured output validation and evaluation.
-- Member 2: exercise tests, learning evidence, persistence and mastery model.
-- Member 3: avatar animation, speech input/output and accessibility.
-- Member 4: frontend, isolated execution integration, API and deployment.
+- Member 1: curriculum and mentoring engine, prompt, concept-aware feedback and validated visual actions.
+- Member 2: Python lab, execution, evidence persistence, test scenarios and engineering concept simulations.
+- Member 3: 3D environment, mentor animation, voice interaction, asset optimization.
+- Member 4: frontend integration, navigation, accessibility, API contracts, CI and performance measurements.
 
-## Acceptance criteria
-- Tutor guides rather than immediately solves ten representative mistakes.
-- Execution has network disabled, resource limits and isolated disposable environments.
-- Mastery updates require evidence from tests or follow-up questions, not an LLM guess.
-- Avatar supports text fallback and explicit voice opt-in.
-- Compare hint quality, solution leakage and student independent success on a fixed evaluation set.
-
-## Current limitations
-The starter uses syntax inspection only, a CSS avatar with approximate mouth movement and browser TTS, no microphone or database. Demo hints are scripted. The API is for local development, not public deployment; add authentication, rate limiting and privacy controls before hosting. AI mode sends submitted code and conversation context to the configured provider.
+## Acceptance
+Demonstrate one integrated learning session from visual concept to code experiment to adaptive feedback. Prioritize a polished workshop and two small visual demonstrations over many unfinished rooms. No mandatory quiz/score UI. Test outcomes and learner explanations are formative evidence, not validated grades. The current code supports only three beginner Python exercises; the 3D world and broader curriculum are proposed. The repository is a local prototype, not a public execution platform.
