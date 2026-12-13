@@ -4,7 +4,33 @@
 
 Three-week project · Python and software engineering · IDE-first · Agentic RAG · Knowledge tracing
 
-![Target system architecture](docs/images/architecture.svg)
+
+```mermaid
+flowchart TD
+    A[Student] --> B[Interactive IDE]
+    A --> C[Voice and text interface]
+    B --> D[FastAPI backend]
+    C --> D
+    D --> E[Context builder]
+    E --> F[AI mentoring agent]
+    G[Curriculum and knowledge base] --> E
+    H[Student knowledge profile] --> E
+    F --> I[Validated tool gateway]
+    I --> J[Editor actions]
+    I --> K[Python execution]
+    I --> L[Diagram generation]
+    J --> B
+    L --> B
+    K --> M[Evidence collector]
+    B --> M
+    F --> C
+    M --> N[Scoring engine]
+    N --> H
+    H --> O[(PostgreSQL + pgvector)]
+    G --> O
+    D --> O
+```
+
 
 > **Project status:** a local FastAPI prototype exists with a basic editor, Docker execution, DeepSeek-compatible feedback, SQLite learning events, and browser speech with a 2D avatar. The architecture, Blender character, RAG, advanced IDE tools, PostgreSQL migration and scoring below are the implementation game plan, not claims of completed work.
 
@@ -132,7 +158,30 @@ Use structured outputs or function calling behind a provider adapter. Do not ass
 
 ## 6. Adaptive RAG
 
-![Knowledge ingestion and adaptive retrieval](docs/images/rag-pipeline.svg)
+
+```mermaid
+flowchart TD
+    A[Student question / voice] --> B[Context orchestrator]
+    C[IDE code and diagnostics] --> B
+    D[Student knowledge profile] --> B
+    B --> E[Retrieval engine]
+    E --> F[(Vector knowledge base)]
+    E --> G[(Relational database)]
+    F --> H[Relevant learning materials]
+    G --> H
+    H --> I[AI mentoring agent]
+    B --> I
+    I --> J[IDE tools]
+    I --> K[Avatar explanation]
+    I --> L[Interactive diagrams]
+    J --> M[Execution and learning evidence]
+    M --> N[Scoring engine]
+    N --> D
+```
+
+![Personalized RAG — same question, different learner profiles](docs/images/personalized-rag.svg)
+
+![Offline knowledge ingestion and retrieval](docs/images/rag-pipeline.svg)
 
 RAG is a core part of the project: it grounds answers in curated educational material, helps retrieve worked examples and misconceptions, and adapts the level of explanation to the student.
 
@@ -159,7 +208,25 @@ Build 30–50 representative queries with expected relevant chunks across topics
 
 ## 7. Curriculum and content acquisition
 
-![Illustrative concept prerequisites](docs/images/concept-graph.svg)
+
+```mermaid
+flowchart TD
+    A[Python fundamentals] --> B[Functions]
+    A --> C[Data structures]
+    B --> D[Classes and objects]
+    D --> E[Encapsulation]
+    D --> F[Inheritance]
+    D --> G[Composition]
+    F --> H[Polymorphism]
+    H --> I[SOLID principles]
+    G --> I
+    I --> J[Design patterns]
+    B --> K[Modularity]
+    K --> L[Software architecture]
+    J --> L
+    L --> M[System design]
+```
+
 
 | Track | Initial concepts |
 | --- | --- |
@@ -193,6 +260,8 @@ Suggested chunk shape:
 
 ## 8. Student intelligence
 
+![Student knowledge profile — illustrative](docs/images/knowledge-profile.svg)
+
 ![Evidence-to-mastery feedback loop](docs/images/student-model.svg)
 
 Track ability per concept, not only a global beginner/intermediate/advanced score. Maintain evidence, misconception status, estimated mastery, evidence mass and independent-task coverage. Unassessed does not mean weak.
@@ -222,7 +291,31 @@ Misconceptions are candidate observations with evidence references and status (o
 
 ## 9. Data architecture
 
-![Logical data architecture and relationships](docs/images/data-model.svg)
+![PostgreSQL relational and vector knowledge storage](docs/images/postgres-pgvector.svg)
+
+```mermaid
+erDiagram
+    STUDENT ||--o{ SESSION : starts
+    STUDENT ||--o{ STUDENT_CONCEPT : understands
+    STUDENT ||--o{ MISCONCEPTION : exhibits
+    STUDENT ||--o{ WORKSPACE : owns
+    SESSION ||--o{ MESSAGE : contains
+    SESSION ||--o{ EXECUTION : records
+    SESSION ||--o{ EVIDENCE : collects
+    SESSION ||--o{ TOOL_ACTION : records
+    WORKSPACE ||--o{ CODE_FILE : contains
+    CODE_FILE ||--o{ CODE_REVISION : versions
+    CODE_REVISION ||--o{ EXECUTION : executes
+    CONCEPT ||--o{ STUDENT_CONCEPT : measures
+    CONCEPT ||--o{ EXERCISE : assesses
+    CONCEPT ||--o{ MATERIAL : explains
+    CONCEPT ||--o{ EVIDENCE : evaluates
+    CONCEPT ||--o{ MISCONCEPTION : categorizes
+    CONCEPT ||--o{ CONCEPT_PREREQUISITE : requires
+    MATERIAL ||--o{ KNOWLEDGE_CHUNK : contains
+    SESSION ||--o{ RETRIEVAL_LOG : records
+```
+
 
 Use PostgreSQL + pgvector as the target; existing SQLite events remain usable for the local prototype until migrations are ready. One database supports transactions for student state and semantic retrieval for curriculum. Separate shared learning content from student-owned private records.
 
@@ -244,7 +337,20 @@ Typed input is submitted directly. Speech recognition transcribes microphone aud
 
 ## 10. Blender avatar and speech
 
-![Blender character production and runtime animation pipeline](docs/images/avatar-pipeline.svg)
+
+```mermaid
+flowchart TD
+    A[Blender character modeling] --> B[Armature and rigging]
+    B --> C[Facial shape keys]
+    C --> D[Animation clips]
+    D --> E[GLB export]
+    E --> F[Three.js avatar panel]
+    G[AI mentor response] --> H[Text-to-speech]
+    H --> I[Animation controller]
+    I --> F
+```
+
+![Blender asset production and runtime states](docs/images/avatar-pipeline.svg)
 
 The character appears in a compact IDE side panel, not a game world. Blender is an offline asset creation and animation tool, not a backend service. It is useful for creating a recognizable stylized mentor with a rig, facial expressions and reusable animation clips. The existing 2D avatar is the fallback and integration starting point.
 
