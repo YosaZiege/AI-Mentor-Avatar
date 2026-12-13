@@ -1,19 +1,12 @@
-# Three-week roadmap — IDE mentor (four people)
+# Technical game plan
 
-## Week 1
-Replace textarea with a real IDE, implement file/revision state and highlight/example tools; design concepts and evidence; persist conversation and code snapshots. Verify current runner and unit tests.
+The canonical milestone plan is [README section 13](../README.md#13-implementation-game-plan). It is organized by dependencies and acceptance criteria, not individual assignments.
 
-## Week 2
-Implement bounded tool-calling loop, reviewable patches and execution feedback; scoring service with deduplication and concept prerequisites; curated Python/OOP/SOLID/Strategy content; speech/text transcript and diagrams.
+- Days 1–5: baseline, contracts, shared IDE and tool gateway.
+- Days 3–10: PostgreSQL persistence, curriculum and adaptive RAG vertical slice.
+- Days 6–12: student scoring, misconception evidence and adaptive policy.
+- Days 9–15: integrated agent loop, execution and diagrams.
+- Days 6–17: Blender character, GLB runtime and speech synchronization (parallel; fallback available).
+- Days 16–21: end-to-end evaluation, safety and reproducible local demonstration.
 
-## Week 3
-Integrate adaptive lesson selection, misconception resolution and transfer tasks; demonstrate system design request-flow diagram; verify undo, permissions, stale revisions, safety, accessibility and end-to-end learning outcomes. Document runtime tests actually executed.
-
-## Team ownership
-- Person 1: agent orchestration, tool schemas, context builder and curriculum.
-- Person 2: student model, database, scoring and evaluation.
-- Person 3: IDE, actions, diff/undo and diagram panel.
-- Person 4: execution integration, avatar/voice, API, integration and tests.
-
-## Acceptance
-A student asks about a concept, sees the mentor highlight live code, accepts or rejects a suggested patch, runs code in isolation, receives feedback and completes a different task. Scoring updates from recorded evidence and shows uncertainty. Voice has a text fallback. No 3D. The current prototype has only three starter exercises; all advanced capabilities are planned.
+Protect the IDE + RAG + scoring vertical slice. No 3D rooms. All new capabilities are proposed until implemented and tested.

@@ -19,3 +19,39 @@ CREATE INDEX evidence_session_concept_idx ON evidence(session_id,concept_id);
 CREATE INDEX sessions_student_idx ON sessions(student_id);
 -- Application must enforce same-student/session ownership, concept DAG, cross-session
 -- evidence deduplication and score recomputation after deletion; this is not production DDL.
+
+-- Proposed RAG extension: one English BGE-small-en-v1.5 embedding space.
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE knowledge_chunks (
+ id uuid PRIMARY KEY,
+ material_id uuid NOT NULL REFERENCES materials ON DELETE CASCADE,
+ ordinal integer NOT NULL CHECK (ordinal>=0),
+ body text NOT NULL,
+ difficulty smallint CHECK (difficulty BETWEEN 1 AND 5),
+ content_type text NOT NULL,
+ language text NOT NULL DEFAULT 'en',
+ content_hash text NOT NULL,
+ embedding_model text NOT NULL DEFAULT 'BAAI/bge-small-en-v1.5',
+ embedding vector(384) NOT NULL,
+ search_text tsvector GENERATED ALWAYS AS (to_tsvector('english', body)) STORED,
+ UNIQUE(material_id,ordinal)
+);
+CREATE INDEX knowledge_chunks_fts_idx ON knowledge_chunks USING gin(search_text);
+-- Exact cosine search first for small corpus; benchmark HNSW before adding it.
+CREATE TABLE retrieval_logs (
+ id uuid PRIMARY KEY,
+ session_id uuid NOT NULL REFERENCES sessions ON DELETE CASCADE,
+ message_id uuid REFERENCES messages ON DELETE CASCADE,
+ corpus_version text NOT NULL,
+ config jsonb NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE retrieved_chunks (
+ retrieval_id uuid REFERENCES retrieval_logs ON DELETE CASCADE,
+ chunk_id uuid REFERENCES knowledge_chunks ON DELETE CASCADE,
+ rank integer NOT NULL CHECK(rank>0),
+ score double precision,
+ PRIMARY KEY(retrieval_id,chunk_id), UNIQUE(retrieval_id,rank)
+);
+-- Keep source/license/version in materials; enforce consistent embedding model in ingestion.
+-- Retrieval log retention and source-version preservation must be designed before production.
